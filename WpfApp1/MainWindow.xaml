@@ -1,0 +1,37 @@
+﻿<Window x:Class="MSPaintWPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MS Paint Proje" Height="700" Width="950">
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Top" Background="#F0F0F0" Margin="5">
+            <WrapPanel>
+                <Button Content="Kalem" Width="70" Margin="2" Click="SelectPen" />
+                <Button Content="Dikdörtgen" Width="70" Margin="2" Click="SelectRect" />
+                <Button Content="Daire" Width="70" Margin="2" Click="SelectEllipse" />
+                <Button Content="Metin Ekle" Width="70" Margin="2" Click="SelectText" />
+                <Button Content="Silgi" Width="70" Margin="2" Click="SelectEraser" Background="LightPink"/>
+                <TextBox x:Name="txtInput" Width="100" Margin="5,2" VerticalAlignment="Center" Text="Yazı..."/>
+                <Separator Margin="10,0"/>
+                <TextBlock Text="Kalınlık:" VerticalAlignment="Center" Margin="5,0"/>
+                <Slider x:Name="sliderThickness" Width="80" Minimum="1" Maximum="20" Value="2" VerticalAlignment="Center"/>
+                <Separator Margin="10,0"/>
+                <Button Content="GERİ AL" Background="LightGray" Width="70" Click="Undo" Margin="2"/>
+                <Button Content="İLERİ AL" Background="LightGray" Width="70" Click="Redo" Margin="2"/>
+                <Button Content="KAYDET" Background="LightGreen" Width="70" Click="SaveAsBmp" Margin="2"/>
+            </WrapPanel>
+            <WrapPanel Margin="0,5,0,0">
+                <TextBlock Text="Renkler: " VerticalAlignment="Center" Margin="5,0"/>
+                <Button Background="Black" Width="25" Height="25" Margin="2" Click="ChangeColor" Tag="Black"/>
+                <Button Background="Red" Width="25" Height="25" Margin="2" Click="ChangeColor" Tag="Red"/>
+                <Button Background="Blue" Width="25" Height="25" Margin="2" Click="ChangeColor" Tag="Blue"/>
+                <Button Background="Green" Width="25" Height="25" Margin="2" Click="ChangeColor" Tag="Green"/>
+                <Button Background="Orange" Width="25" Height="25" Margin="2" Click="ChangeColor" Tag="Orange"/>
+                <Button Background="Purple" Width="25" Height="25" Margin="2" Click="ChangeColor" Tag="Purple"/>
+            </WrapPanel>
+        </StackPanel>
+        <Border BorderBrush="Gray" BorderThickness="1" Margin="5">
+            <Canvas x:Name="PaintCanvas" Background="White" ClipToBounds="True"
+                    MouseDown="Canvas_MouseDown" MouseUp="Canvas_MouseUp" MouseMove="Canvas_MouseMove" />
+        </Border>
+    </DockPanel>
+</Window>
